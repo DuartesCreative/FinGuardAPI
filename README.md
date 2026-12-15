@@ -1,41 +1,59 @@
 # 🛡️ FinGuard — API & App
 
-> Código da aplicação **FinGuard**: gestão financeira pessoal com transações, categorias, metas e investimentos.
+> Aplicação de **gestão financeira pessoal**: transações, categorias, metas de economia e carteira de investimentos.
 
 ## Estrutura
 
-| Arquivo | Conteúdo |
-|---|---|
-| `finguard-backend-skeleton.zip` | API REST em **FastAPI** |
-| `finguard-frontend.zip` | Interface em **React + Vite + Tailwind** |
+```
+backend/    -> API REST em FastAPI (Python)
+frontend/   -> Interface em React + Vite + Tailwind
+```
 
-## Back-end
+## 🔧 Back-end
 
 - **FastAPI** + **Uvicorn**
-- **SQLAlchemy** (ORM) e **Pydantic** (validação)
-- Autenticação **JWT** (`python-jose`) com senhas em **bcrypt**
-- Rotas: `auth`, `users`, `categories`, `transactions`, `goals`, `investments`
+- **SQLAlchemy** com **SQLite** (troca para PostgreSQL só mudando `DATABASE_URL`)
+- **Pydantic** para validação
+- Autenticação **JWT** com senhas em **bcrypt**
 
 ```bash
-unzip finguard-backend-skeleton.zip && cd finguard-backend
-python -m venv .venv && source .venv/bin/activate
+cd backend
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+cp .env.example .env             # troque o SECRET_KEY
 uvicorn app.main:app --reload
 ```
 
-A documentação interativa fica em `http://localhost:8000/docs`.
+Documentação interativa: `http://localhost:8000/docs`
 
-## Front-end
+### Rotas
+
+| Método | Rota | Descrição |
+|---|---|---|
+| POST | `/auth/register` · `/auth/login` | Cadastro e login (JWT) |
+| GET | `/users/me` | Usuário logado |
+| GET/POST | `/categories/` | Categorias |
+| GET/POST | `/transactions/` | Receitas e despesas |
+| GET/POST/PUT/DELETE | `/investments/` | Carteira de investimentos |
+| GET/POST/DELETE | `/goals/` · `/goals/{id}/contribute` | Metas de economia |
+| GET | `/health` | Health check |
+
+Mais detalhes em [`backend/README.md`](backend/README.md).
+
+## 🎨 Front-end
 
 - **React 18** + **Vite**
 - **Tailwind CSS**
 - **Recharts** (gráficos) e **lucide-react** (ícones)
 
 ```bash
-unzip finguard-frontend.zip && cd finguard-frontend
+cd frontend
 npm install
 npm run dev
 ```
+
+Com a API rodando, abra `http://localhost:5173`.
 
 ## Projetos relacionados
 
